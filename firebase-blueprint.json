@@ -1,0 +1,222 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated shopper profile with contact details and bilingual preference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "defaultAddress": { "type": "string" },
+        "preferredLanguage": { "type": "string", "enum": ["bn", "en"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved favorite product reference for a shopper.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "createdAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Persistent shopping cart item for a shopper.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "quantity", "updatedAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Bilingual user notification for order updates and alerts.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "titleBn": { "type": "string" },
+        "bodyEn": { "type": "string" },
+        "bodyBn": { "type": "string" },
+        "type": { "type": "string", "enum": ["ORDER_UPDATE", "FLASH_SALE", "NEW_ARRIVAL"] },
+        "orderSerial": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "titleEn", "titleBn", "bodyEn", "bodyBn", "type", "read", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Bilingual catalog product with multi-frame media, pricing, discount, stock, and honest pros/cons.",
+      "type": "object",
+      "properties": {
+        "titleEn": { "type": "string" },
+        "titleBn": { "type": "string" },
+        "descriptionEn": { "type": "string" },
+        "descriptionBn": { "type": "string" },
+        "category": { "type": "string" },
+        "priceBdt": { "type": "integer" },
+        "discountPercent": { "type": "integer" },
+        "stockCount": { "type": "integer" },
+        "imageFrames": { "type": "array" },
+        "prosEn": { "type": "array" },
+        "prosBn": { "type": "array" },
+        "consEn": { "type": "array" },
+        "consBn": { "type": "array" },
+        "averageRating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "soldCount": { "type": "integer" },
+        "featured": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "titleEn", "titleBn", "descriptionEn", "descriptionBn", "category",
+        "priceBdt", "discountPercent", "stockCount", "imageFrames",
+        "prosEn", "prosBn", "consEn", "consBn", "averageRating", "reviewCount",
+        "soldCount", "featured", "active", "createdAt", "updatedAt"
+      ]
+    },
+    "ProductReview": {
+      "title": "ProductReview",
+      "description": "Customer review with star rating, text, and optional received product photo.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "productId": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "verifiedPurchase": { "type": "boolean" },
+        "photoBase64": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "productId", "rating", "comment", "verifiedPurchase", "createdAt"]
+    },
+    "OrderCounter": {
+      "title": "OrderCounter",
+      "description": "Permanent lifetime sequential order counter starting at 1.",
+      "type": "object",
+      "properties": {
+        "lastSerial": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lastSerial", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Permanent customer order with lifetime sequential serial ID, payment method, and status tracking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "serialIndex": { "type": "integer" },
+        "serialNumber": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "deliveryAddress": { "type": "string" },
+        "deliveryZone": { "type": "string", "enum": ["INSIDE_DHAKA", "OUTSIDE_DHAKA"] },
+        "items": { "type": "array" },
+        "subtotalBdt": { "type": "integer" },
+        "deliveryChargeBdt": { "type": "integer" },
+        "discountBdt": { "type": "integer" },
+        "promoCode": { "type": "string" },
+        "totalBdt": { "type": "integer" },
+        "paymentMethod": { "type": "string", "enum": ["COD", "BKASH", "NAGAD", "ROCKET", "UPAY"] },
+        "paymentStatus": { "type": "string", "enum": ["UNPAID", "PENDING_VERIFICATION", "PAID"] },
+        "transactionId": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "CONFIRMED", "SHIPPED", "DELIVERED", "CANCELLED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "serialIndex", "serialNumber", "customerName", "customerPhone",
+        "deliveryAddress", "deliveryZone", "items", "subtotalBdt", "deliveryChargeBdt",
+        "discountBdt", "totalBdt", "paymentMethod", "paymentStatus", "status",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount code managed by admin.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "discountType": { "type": "string", "enum": ["PERCENT", "FIXED"] },
+        "discountValue": { "type": "integer" },
+        "minOrderBdt": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "descriptionEn": { "type": "string" },
+        "descriptionBn": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountType", "discountValue", "minOrderBdt", "active", "descriptionEn", "descriptionBn", "createdAt", "updatedAt"]
+    },
+    "Broadcast": {
+      "title": "Broadcast",
+      "description": "Storewide marketing push/in-app announcement from admin.",
+      "type": "object",
+      "properties": {
+        "titleEn": { "type": "string" },
+        "titleBn": { "type": "string" },
+        "bodyEn": { "type": "string" },
+        "bodyBn": { "type": "string" },
+        "type": { "type": "string", "enum": ["FLASH_SALE", "NEW_ARRIVAL", "PROMO"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleEn", "titleBn", "bodyEn", "bodyBn", "type", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Shopper profile and preferences."
+    },
+    "/users/{userId}/wishlist/{productId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "Shopper favorite products."
+    },
+    "/users/{userId}/cart/{productId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Shopper persistent cart items."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Shopper order updates and alerts."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Bilingual e-commerce product catalog."
+    },
+    "/products/{productId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ProductReview" },
+      "description": "Customer reviews and photos for a product."
+    },
+    "/counters/{counterId}": {
+      "schema": { "$ref": "#/entities/OrderCounter" },
+      "description": "Lifetime sequential order counter document (counters/orders)."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Permanent customer orders with sequential serial IDs."
+    },
+    "/coupons/{couponCode}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Promo codes for checkout discounts."
+    },
+    "/broadcasts/{broadcastId}": {
+      "schema": { "$ref": "#/entities/Broadcast" },
+      "description": "Storewide marketing notifications."
+    }
+  }
+}

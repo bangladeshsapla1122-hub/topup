@@ -1,0 +1,175 @@
+package com.example.data.repository
+
+import com.google.firebase.firestore.FieldValue
+
+object CatalogSeeder {
+    fun starterProducts(): List<Pair<String, Map<String, Any>>> = listOf(
+        "prod_anc_headphones" to mapOf(
+            "titleEn" to "Aura Pro ANC Wireless Headphones",
+            "titleBn" to "অরা প্রো এএনসি ওয়্যারলেস হেডফোন",
+            "descriptionEn" to "Active noise-cancelling studio headphones with 40-hour battery life, plush memory-foam ear cushions, and USB-C fast charging.",
+            "descriptionBn" to "৪০ ঘণ্টা ব্যাটারি ব্যাকআপ, মেমোরি-ফোম ইয়ার কুশন ও USB-C ফাস্ট চার্জিংসহ অ্যাক্টিভ নয়েজ ক্যান্সেলিং স্টুডিও হেডফোন।",
+            "category" to "Electronics",
+            "priceBdt" to 4200L,
+            "discountPercent" to 15L,
+            "stockCount" to 32L,
+            "imageFrames" to listOf("res://img_product_electronics", "res://img_hero_banner"),
+            "prosEn" to listOf("Crisp ANC blocks street & office noise", "40h battery + 10-min quick charge", "Dual-device Bluetooth 5.3 pairing"),
+            "prosBn" to listOf("রাস্তা ও অফিসের শব্দ দারুণভাবে কমায়", "৪০ ঘণ্টা ব্যাটারি ও দ্রুত চার্জিং", "একসাথে দুটি ডিভাইসে কানেক্ট হয়"),
+            "consEn" to listOf("Slightly warm around ears in peak summer", "No 3.5mm audio cable included in box"),
+            "consBn" to listOf("অতিরিক্ত গরমে দীর্ঘক্ষণ পরলে কানে সামান্য গরম লাগতে পারে", "বক্সে ৩.৫ মিমি অডিও কেবল দেওয়া নেই"),
+            "averageRating" to 4.8,
+            "reviewCount" to 24L,
+            "soldCount" to 68L,
+            "featured" to true,
+            "active" to true,
+            "createdAt" to FieldValue.serverTimestamp(),
+            "updatedAt" to FieldValue.serverTimestamp()
+        ),
+        "prod_jamdani_panjabi" to mapOf(
+            "titleEn" to "Narayanganj Handloom Jamdani Panjabi",
+            "titleBn" to "নারায়ণগঞ্জ হ্যান্ডলুম জামদানি পাঞ্জাবি",
+            "descriptionEn" to "Authentic breathable handwoven Jamdani cotton panjabi with subtle ivory-gold floral motifs and a complimentary emerald silk stole.",
+            "descriptionBn" to "নারায়ণগঞ্জের আসল হাতে বোনা সুতির জামদানি পাঞ্জাবি; সাথে পাচ্ছেন ম্যাচিং সবুজ সিল্কের স্টোল।",
+            "category" to "Fashion",
+            "priceBdt" to 2850L,
+            "discountPercent" to 12L,
+            "stockCount" to 18L,
+            "imageFrames" to listOf("res://img_product_fashion", "res://img_hero_banner"),
+            "prosEn" to listOf("100% breathable handloom cotton for humid weather", "Colorfast hand-embroidered motif", "Tailored regular Bangladeshi fit"),
+            "prosBn" to listOf("গরম আবহাওয়ার জন্য ১০০% আরামদায়ক সুতি", "রং পাকা ও সূক্ষ্ম হাতে বোনা নকশা", "আধুনিক ও পরিপাটি ফিটিং"),
+            "consEn" to listOf("Gentle hand wash only to preserve weave", "Limited festive batch stock"),
+            "consBn" to listOf("বুনন ঠিক রাখতে শুধু হালকা হাতে ধুতে হবে", "উৎসবের স্টক সীমিত"),
+            "averageRating" to 4.9,
+            "reviewCount" to 41L,
+            "soldCount" to 112L,
+            "featured" to true,
+            "active" to true,
+            "createdAt" to FieldValue.serverTimestamp(),
+            "updatedAt" to FieldValue.serverTimestamp()
+        ),
+        "prod_brass_kettle_honey" to mapOf(
+            "titleEn" to "Artisan Brass Pour-Over & Sundarbans Honey Set",
+            "titleBn" to "কারুশিল্প পিতলের কেটলি ও সুন্দরবনের খাঁটি মধু সেট",
+            "descriptionEn" to "Hand-hammered brass kettle paired with raw 500g Sundarbans Khalisha floral honey harvested directly by certified honey collectors.",
+            "descriptionBn" to "হাতে তৈরি পিতলের কারুকাজ করা কেটলি এবং সুন্দরবনের খলিশা ফুলের ৫০০ গ্রাম খাঁটি প্রাকৃতিক মধুর বিশেষ কম্বো।",
+            "category" to "Home & Living",
+            "priceBdt" to 2400L,
+            "discountPercent" to 10L,
+            "stockCount" to 14L,
+            "imageFrames" to listOf("res://img_product_home", "res://img_hero_banner"),
+            "prosEn" to listOf("100% lab-tested raw Sundarbans honey", "Heavy-gauge hammered brass retains heat", "Plastic-free eco gift packaging"),
+            "prosBn" to listOf("ল্যাব টেস্টেড ১০০% খাঁটি সুন্দরবনের মধু", "পুরু পিতলের কেটলি দীর্ঘক্ষণ গরম রাখে", "পরিবেশবান্ধব প্রিমিয়াম গিফট প্যাক"),
+            "consEn" to listOf("Brass develops natural patina; polish occasionally", "Kettle handle warms slightly on open flame"),
+            "consBn" to listOf("সময়ের সাথে পিতলের রং কিছুটা ম্যাট হতে পারে", "সরাসরি চুলায় ব্যবহার করলে হাতল কিছুটা গরম হয়"),
+            "averageRating" to 4.7,
+            "reviewCount" to 19L,
+            "soldCount" to 53L,
+            "featured" to true,
+            "active" to true,
+            "createdAt" to FieldValue.serverTimestamp(),
+            "updatedAt" to FieldValue.serverTimestamp()
+        ),
+        "prod_amoled_smartwatch" to mapOf(
+            "titleEn" to "Apex Fit AMOLED Smartwatch",
+            "titleBn" to "অ্যাপেক্স ফিট অ্যামোলেড স্মার্টওয়াচ",
+            "descriptionEn" to "1.43-inch crisp AMOLED display with Bluetooth calling, Bangla notification support, SpO2 monitor, and 10-day battery.",
+            "descriptionBn" to "১.৪৩ ইঞ্চি উজ্জ্বল অ্যামোলেড ডিসপ্লে, ব্লুটুথ কলিং, বাংলা নোটিফিকেশন সাপোর্ট ও ১০ দিনের ব্যাটারি লাইফ।",
+            "category" to "Electronics",
+            "priceBdt" to 3600L,
+            "discountPercent" to 20L,
+            "stockCount" to 25L,
+            "imageFrames" to listOf("res://img_hero_banner", "res://img_product_electronics"),
+            "prosEn" to listOf("Full Bangla font support in SMS & WhatsApp alerts", "IP68 water-resistant for monsoon", "Bright 1000-nit outdoor screen"),
+            "prosBn" to listOf("এসএমএস ও হোয়াটসঅ্যাপে সম্পূর্ণ বাংলা লেখা দেখা যায়", "IP68 ওয়াটারপ্রুফ—বৃষ্টিতেও নিরাপদ", "রোদেও স্পষ্ট ডিসপ্লে"),
+            "consEn" to listOf("No built-in GPS (uses phone GPS)", "Proprietary magnetic charging puck"),
+            "consBn" to listOf("বিল্ট-ইন জিপিএস নেই (ফোনের জিপিএস ব্যবহার করে)", "ম্যাগনেটিক চার্জারটি আলাদা কেবল দিয়ে চলে"),
+            "averageRating" to 4.6,
+            "reviewCount" to 33L,
+            "soldCount" to 89L,
+            "featured" to true,
+            "active" to true,
+            "createdAt" to FieldValue.serverTimestamp(),
+            "updatedAt" to FieldValue.serverTimestamp()
+        ),
+        "prod_sylhet_tea_combo" to mapOf(
+            "titleEn" to "Sylhet Single-Estate Seven-Layer Tea Box",
+            "titleBn" to "সিলেটি স্পেশাল সিঙ্গেল-এস্টেট চা পাতার বক্স",
+            "descriptionEn" to "Freshly picked Sreemangal orthodox black & green leaf blend sealed in airtight aroma tins.",
+            "descriptionBn" to "শ্রীমঙ্গলের বাগান থেকে সংগৃহীত সতেজ অর্থোডক্স ব্ল্যাক ও গ্রিন টি এর এয়ারটাইট টিন কালেকশন।",
+            "category" to "Organic Food",
+            "priceBdt" to 950L,
+            "discountPercent" to 5L,
+            "stockCount" to 45L,
+            "imageFrames" to listOf("res://img_product_home", "res://img_hero_banner"),
+            "prosEn" to listOf("Direct garden harvest within 14 days", "Rich natural malty aroma without artificial flavor"),
+            "prosBn" to listOf("বাগান থেকে সরাসরি তাজা পাতা সংগ্রহ", "কোনো কৃত্রিম ফ্লেভার ছাড়াই খাঁটি ঘ্রাণ"),
+            "consEn" to listOf("Requires 3-4 mins steeping for full strength"),
+            "consBn" to listOf("পূর্ণ স্বাদের জন্য ৩-৪ মিনিট ভিজিয়ে রাখতে হয়"),
+            "averageRating" to 4.8,
+            "reviewCount" to 28L,
+            "soldCount" to 125L,
+            "featured" to false,
+            "active" to true,
+            "createdAt" to FieldValue.serverTimestamp(),
+            "updatedAt" to FieldValue.serverTimestamp()
+        ),
+        "prod_leather_wallet_combo" to mapOf(
+            "titleEn" to "Full-Grain Hazaribagh Leather Wallet & Belt",
+            "titleBn" to "খাঁটি চামড়ার ওয়ালেট ও বেল্ট গিফট সেট",
+            "descriptionEn" to "Handcrafted Bangladeshi full-grain cowhide RFID-blocking bifold wallet with reversible dress belt.",
+            "descriptionBn" to "বাংলাদেশে তৈরি খাঁটি চামড়ার RFID সুরক্ষিত ওয়ালেট এবং রিভার্সিবল ফরমাল বেল্টের আকর্ষণীয় সেট।",
+            "category" to "Accessories",
+            "priceBdt" to 1850L,
+            "discountPercent" to 18L,
+            "stockCount" to 22L,
+            "imageFrames" to listOf("res://img_product_fashion", "res://img_hero_banner"),
+            "prosEn" to listOf("Genuine full-grain leather ages beautifully", "RFID card shield protects contactless cards"),
+            "prosBn" to listOf("খাঁটি চামড়া—দীর্ঘদিন ব্যবহারে আরও সুন্দর হয়", "কার্ডের নিরাপত্তায় RFID সুরক্ষা"),
+            "consEn" to listOf("Stiff during first week before breaking in"),
+            "consBn" to listOf("প্রথম কয়েক দিন চামড়া কিছুটা শক্ত মনে হতে পারে"),
+            "averageRating" to 4.7,
+            "reviewCount" to 15L,
+            "soldCount" to 44L,
+            "featured" to false,
+            "active" to true,
+            "createdAt" to FieldValue.serverTimestamp(),
+            "updatedAt" to FieldValue.serverTimestamp()
+        )
+    )
+
+    fun starterCoupons(): List<Pair<String, Map<String, Any>>> = listOf(
+        "EID20" to mapOf(
+            "code" to "EID20",
+            "discountType" to "PERCENT",
+            "discountValue" to 20L,
+            "minOrderBdt" to 1000L,
+            "active" to true,
+            "descriptionEn" to "20% OFF on orders above ৳1,000",
+            "descriptionBn" to "৳১,০০০+ অর্ডারে ২০% ছাড়",
+            "createdAt" to FieldValue.serverTimestamp(),
+            "updatedAt" to FieldValue.serverTimestamp()
+        ),
+        "WELCOME100" to mapOf(
+            "code" to "WELCOME100",
+            "discountType" to "FIXED",
+            "discountValue" to 100L,
+            "minOrderBdt" to 500L,
+            "active" to true,
+            "descriptionEn" to "Flat ৳100 OFF on orders above ৳500",
+            "descriptionBn" to "৳৫০০+ অর্ডারে সরাসরি ৳১০০ ছাড়",
+            "createdAt" to FieldValue.serverTimestamp(),
+            "updatedAt" to FieldValue.serverTimestamp()
+        )
+    )
+
+    fun starterBroadcast(): Pair<String, Map<String, Any>> =
+        "welcome_eid_sale" to mapOf(
+            "titleEn" to "Welcome to TopUp! Eid Deals Live",
+            "titleBn" to "টপআপ-এ স্বাগতম! বিশেষ ছাড় চলছে",
+            "bodyEn" to "Use code EID20 for 20% off or WELCOME100 for ৳100 instant discount at checkout.",
+            "bodyBn" to "চেকআউটে EID20 দিয়ে ২০% অথবা WELCOME100 দিয়ে ৳১০০ ছাড় উপভোগ করুন।",
+            "type" to "FLASH_SALE",
+            "createdAt" to FieldValue.serverTimestamp()
+        )
+}

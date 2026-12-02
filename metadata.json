@@ -1,0 +1,6 @@
+{
+  "name": "টপআপ",
+  "description": "Bilingual Bangla and English e-commerce storefront, lifetime order tracker, and admin analytics app.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
